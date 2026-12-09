@@ -1,14 +1,13 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        int remove = 10;
-        boolean alice = true;
+        int stones = 10;
+        int turns = 0;
 
-        while(n >= remove && remove > 0) {
-            n -= remove;
-            remove--;
-
-            alice = !alice;
+        while(n >= stones) {
+            n -= stones;
+            stones--;
+            turns++;
         }
-        return !alice;
+        return turns % 2 == 1;
     }
 }
